@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "863029485324",
+    "project_id": "browser-3ab10",
+    "storage_bucket": "browser-3ab10.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:863029485324:android:39a81a6e01d987ff3bb329",
+        "android_client_info": {
+          "package_name": "com.example.securebrowser"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "863029485324-gmla8d1ho10fbgrul8k0ims105idge3p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.securebrowser",
+            "certificate_hash": "29673fecf8088150991b55acddeba2a127b0cf06"
+          }
+        },
+        {
+          "client_id": "863029485324-bvbbp88hh26fel4ovheb4grqdp477g91.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBgc3qEukyZgIuTjQqQDxM8N-Cs0bshkA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "863029485324-bvbbp88hh26fel4ovheb4grqdp477g91.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
