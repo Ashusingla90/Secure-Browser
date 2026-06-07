@@ -6,12 +6,10 @@ import kotlinx.coroutines.flow.Flow
 
 class HistoryRepository(private val db: AppDatabase) {
 
-    // Saari history lao
     fun getAllHistory(userId: String): Flow<List<HistoryEntity>> {
         return db.historyDao().getAllHistory(userId)
     }
 
-    // Save karo — duplicate check ke saath
     suspend fun saveToHistory(url: String, title: String, userId: String) {
         val existing = db.historyDao().getHistoryByUrl(url, userId)
 

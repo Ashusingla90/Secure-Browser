@@ -20,12 +20,12 @@ class HistoryViewModel(application: Application) : AndroidViewModel(application)
         AppDatabase.getDatabase(application)
     )
 
-    // ✅ userId ka Flow — jab change ho tab history reload ho
+
     private val _userId = MutableStateFlow(
         FirebaseAuth.getInstance().currentUser?.uid ?: ""
     )
 
-    // ✅ flatMapLatest — jab userId change ho, naya Flow start karo
+
     val historyList: StateFlow<List<com.example.securebrowser.data.db.HistoryEntity>> =
         _userId.flatMapLatest { userId ->
             if (userId.isEmpty()) {
@@ -39,7 +39,7 @@ class HistoryViewModel(application: Application) : AndroidViewModel(application)
             initialValue = emptyList()
         )
 
-    // ✅ Jab naya user login kare — userId update karo
+
     fun refreshUser() {
         _userId.value = FirebaseAuth.getInstance().currentUser?.uid ?: ""
         android.util.Log.d("HISTORY", "User refreshed: ${_userId.value}")

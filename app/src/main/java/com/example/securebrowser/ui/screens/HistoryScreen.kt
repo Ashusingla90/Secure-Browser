@@ -42,7 +42,7 @@ fun HistoryScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
 
-        // ── Top Bar ───────────────────────────────
+        //  Top Bar
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -67,7 +67,7 @@ fun HistoryScreen(
                 modifier = Modifier.weight(1f)
             )
 
-            // Clear button — sirf tab dikhao jab history ho
+
             if (historyList.isNotEmpty()) {
                 IconButton(onClick = {
                     historyViewModel.clearAllHistory()
@@ -81,10 +81,10 @@ fun HistoryScreen(
             }
         }
 
-        // ── Content ───────────────────────────────
+        // content
         if (historyList.isEmpty()) {
 
-            // Empty State
+
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -102,7 +102,7 @@ fun HistoryScreen(
 
         } else {
 
-            // Group karo — Today, Yesterday, Earlier
+
             val grouped = groupHistoryByDate(historyList)
 
             LazyColumn(
@@ -112,10 +112,10 @@ fun HistoryScreen(
             ) {
                 grouped.forEach { (label, items) ->
 
-                    // Date Header
+
                     item {
                         Text(
-                            text = label,  // TODAY / YESTERDAY / EARLIER
+                            text = label,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.secondary,
@@ -123,7 +123,7 @@ fun HistoryScreen(
                         )
                     }
 
-                    // History Items
+
                     items(items) { history ->
                         HistoryItem(
                             history = history,
@@ -136,7 +136,7 @@ fun HistoryScreen(
     }
 }
 
-// ── Single History Item ───────────────────────────
+//Single history item
 @Composable
 fun HistoryItem(
     history: HistoryEntity,
@@ -156,7 +156,7 @@ fun HistoryItem(
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // ── First Letter Avatar ───────────────
+            //First Letter Avatar
             Box(
                 modifier = Modifier
                     .size(40.dp)
@@ -165,7 +165,6 @@ fun HistoryItem(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    // Title ka pehla letter
                     text = history.title.firstOrNull()?.uppercase() ?: "W",
                     color = MaterialTheme.colorScheme.onPrimary,
                     fontWeight = FontWeight.Bold,
@@ -175,7 +174,7 @@ fun HistoryItem(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            // ── Title aur URL ─────────────────────
+            //  Title aur URL
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = history.title,
@@ -206,7 +205,7 @@ fun HistoryItem(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            // ── Time aur Visit Count ──────────────
+            // Time aur Visit Count
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     text = formatTime(history.lastVisitedTime),
@@ -232,14 +231,13 @@ fun HistoryItem(
     }
 }
 
-// ── Helper — Time format karo ─────────────────────
+
 fun formatTime(timestamp: Long): String {
     val now = System.currentTimeMillis()
     val diff = now - timestamp
 
     return when {
         diff < 60 * 60 * 1000 -> {
-            // 1 ghante se kam — "2h ago"
             val mins = diff / (60 * 1000)
             if (mins < 1) "Just now" else "${mins}m ago"
         }
@@ -248,13 +246,12 @@ fun formatTime(timestamp: Long): String {
             "${hours}h ago"
         }
         else -> {
-            // Iske alawa date dikhao
             SimpleDateFormat("MMM dd", Locale.getDefault()).format(Date(timestamp))
         }
     }
 }
 
-// ── Helper — Group by date ────────────────────────
+
 fun groupHistoryByDate(
     list: List<HistoryEntity>
 ): Map<String, List<HistoryEntity>> {
@@ -263,7 +260,7 @@ fun groupHistoryByDate(
     val today = now.get(Calendar.DAY_OF_YEAR)
     val year = now.get(Calendar.YEAR)
 
-    // LinkedHashMap — order maintain karta hai
+    // LinkedHashMap — order maintain kar ga
     val result = LinkedHashMap<String, MutableList<HistoryEntity>>()
 
     list.forEach { item ->

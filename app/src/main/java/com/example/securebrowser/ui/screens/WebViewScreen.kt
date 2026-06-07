@@ -61,7 +61,6 @@ fun WebViewScreen(
         TopAppBar(webView, displayUrl, onBack, onClose, browserViewModel)
 
 
-        // ── 2. PROGRESS BAR ───────────────────────
         if (isLoading) {
             LinearProgressIndicator(
                 progress = { progress / 100f },
@@ -70,7 +69,7 @@ fun WebViewScreen(
             )
         }
 
-        // ── 3. ERROR SCREEN ───────────────────────
+
         if (hasError) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -107,7 +106,7 @@ fun WebViewScreen(
             }
         }
 
-        // ── 4. WEBVIEW ────────────────────────────
+
         AndroidView(
             factory = { context ->
                 WebView(context).apply {
@@ -161,7 +160,7 @@ fun WebViewScreen(
                             error: WebResourceError?
                         ) {
                             super.onReceivedError(view, request, error)
-                            // Sirf main page ka error dikhao
+
                             if (request?.isForMainFrame == true) {
                                 isLoading = false
                                 hasError = true
@@ -171,7 +170,7 @@ fun WebViewScreen(
                         }
                     }
 
-                    // Progress tracking
+
                     webChromeClient = object : android.webkit.WebChromeClient() {
                         override fun onProgressChanged(
                             view: WebView?,
@@ -181,10 +180,10 @@ fun WebViewScreen(
                         }
                     }
 
-                    // URL load karo
+
                     loadUrl(url)
 
-                    // Reference save karo back navigation ke liye
+
                     webView = this
                 }
             },
@@ -214,7 +213,7 @@ fun TopAppBar(
             .padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Back Button
+
         IconButton(onClick = {
             if (webView?.canGoBack() == true) {
                 webView.goBack()
@@ -229,7 +228,7 @@ fun TopAppBar(
             )
         }
 
-        // URL Display
+
         Surface(
             modifier = Modifier
                 .weight(1f)
@@ -247,7 +246,7 @@ fun TopAppBar(
             )
         }
 
-        // Close Button
+
         IconButton(onClick = {
             browserViewModel.clearHomeUrl()
             onClose()
